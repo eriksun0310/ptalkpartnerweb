@@ -30,7 +30,7 @@ const APP_GROUPS = [
       { id: 'ninja-pigeon', name: '忍者信鴿', desc: '聽日文、練文法、讀短文', soon: false },
       { id: 'hitofude', name: '日日一字', desc: '一天一個字，手寫練日文', soon: false },
       { id: 'koko', name: 'KOKO', desc: '從機場到居酒屋，開口說日文', soon: false },
-      { id: 'kana5min', name: '諧音五十音', desc: '台灣人專屬的假名諧音記憶法', soon: true },
+      { id: 'kana5min', name: '諧音五十音', desc: '台灣人專屬的假名諧音記憶法', soon: false },
       { id: 'sushitower', name: '壽司轉珠', desc: '拼日文單字的闖關遊戲', soon: true },
     ],
   },
