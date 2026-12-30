@@ -158,7 +158,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-[780px] px-5 pb-24">
       {/* ---------- hero ---------- */}
-      <header id="hero" className="pt-14 pb-8 sm:pt-20" data-print="hide">
+      <header id="hero" className="pt-14 pb-8 sm:pt-20">
         <span className="inline-block rounded-full bg-brand-2 px-3.5 py-1 text-[13px] font-bold text-brand">
           PTalk 合作夥伴計劃
         </span>
@@ -186,7 +186,7 @@ export default function Home() {
       </header>
 
       {/* ---------- 夥伴實績 ---------- */}
-      <section className="pb-12" data-print="hide">
+      <section className="pb-12">
         <div className="rounded-3xl bg-card px-6 py-6 shadow-[0_1px_0_var(--line),0_12px_32px_-18px_rgb(59_42_34/0.25)] sm:px-8 sm:py-7">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7">
             <span className="text-[44px]/none font-bold text-brand tabular-nums tracking-tight sm:text-[56px]">
@@ -226,7 +226,7 @@ export default function Home() {
       </section>
 
       {/* ---------- tiers ---------- */}
-      <section id="tiers" className="scroll-mt-6 py-10" data-print="hide">
+      <section id="tiers" className="scroll-mt-6 py-10">
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">分潤級距</h2>
         <p className="mb-4 max-w-[46ch] text-ink-2">
           當月賣得越多，比例越高。達到門檻後，<strong className="text-ink">當月全部</strong>都用新的比例算給你。
@@ -266,14 +266,14 @@ export default function Home() {
       </section>
 
       {/* ---------- 試算 ---------- */}
-      <section className="py-10" data-print="hide">
+      <section className="py-10">
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">試算你能拿多少</h2>
         <p className="mb-4 max-w-[46ch] text-ink-2">拉拉看滑桿，馬上看到不同銷售量能拿到的分潤。</p>
         <EarningsCalculator />
       </section>
 
       {/* ---------- 更多 App ---------- */}
-      <section className="py-10" data-print="hide">
+      <section className="py-10">
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">
           做出成績，你能推的不只一款
         </h2>
@@ -340,7 +340,6 @@ export default function Home() {
       <section
         id="join"
         className="my-6 scroll-mt-6 rounded-3xl bg-brand px-6 py-9 text-card sm:px-10"
-        data-print="hide"
       >
         <h2 className="mb-2 text-[26px]/snug font-bold tracking-tight text-balance">
           想試試看嗎？三個步驟就能開始
@@ -357,11 +356,11 @@ export default function Home() {
             <span>
               <strong className="block text-[17px]">簽好合約</strong>
               <span className="text-[14.5px] opacity-90">
-                合約在
+                到
                 <a href="#sign" className="font-bold underline underline-offset-2">
-                  頁面最下方
+                  頁面最下方的簽署卡
                 </a>
-                ，列印或存成 PDF 後，填上全名、簽署日期、合作起始日並簽名。
+                ，填好資料、勾選同意，用手指簽名（不用列印）。
               </span>
             </span>
           </li>
@@ -370,7 +369,7 @@ export default function Home() {
               2
             </span>
             <div className="min-w-0">
-              <strong className="block text-[17px]">拍照傳給我們</strong>
+              <strong className="block text-[17px]">截圖傳給我們</strong>
               <span className="mb-3.5 block text-[14.5px] opacity-90">
                 附上你想推哪款 App、平常在哪裡分享，用下面任一種方式傳過來都可以。
               </span>
@@ -406,7 +405,7 @@ export default function Home() {
       </section>
 
       {/* ---------- 合作細則 ---------- */}
-      <section className="pt-12 pb-6" data-print="hide">
+      <section className="pt-12 pb-6">
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">合作細則</h2>
         <p className="mb-5 max-w-[46ch] text-ink-2">
           分潤怎麼算、什麼時候匯款，以及 Apple 平台的規則。點開就能看詳細說明。
@@ -664,7 +663,7 @@ export default function Home() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="py-6" data-print="hide">
+      <section className="py-6">
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">常見問題</h2>
         <p className="mb-3 max-w-[46ch] text-ink-2">
           大多是 Apple 平台本身的追蹤機制，我們沒辦法調整，先跟你說清楚。
@@ -698,7 +697,7 @@ export default function Home() {
 
       <StickyJoin />
 
-      <footer className="mt-10 border-t border-line pt-6 text-[13.5px] text-ink-3" data-print="hide">
+      <footer className="mt-10 border-t border-line pt-6 text-[13.5px] text-ink-3">
         <p className="mb-2 max-w-[60ch]">
           這個頁面是合作條件的說明，實際的權利義務還是要以雙方簽署的合約為準。
           試算結果只是估算，實際分潤會依照 Apple 官方報表的數字來計算。

@@ -1,6 +1,6 @@
 # PTalk 合作夥伴計劃
 
-給推廣夥伴看的合作條件說明頁，含分潤試算器與可列印簽署的合作協議書。
+給推廣夥伴看的合作條件說明頁，含分潤試算器與可線上簽名、截圖回傳的合作協議書。
 
 技術：Next.js 16（App Router）+ React 19 + TypeScript + Tailwind CSS 4
 
@@ -25,12 +25,13 @@ npm start
 ```
 src/
 ├── app/
-│   ├── globals.css      設計 token（三種主題狀態）+ 列印樣式
+│   ├── globals.css      設計 token（三種主題狀態）
 │   ├── layout.tsx       根 layout、metadata
 │   └── page.tsx         主頁（Server Component）
 ├── components/
 │   ├── EarningsCalculator.tsx   分潤試算器（Client）
-│   └── ContractSection.tsx      合約展開／列印（Client）
+│   └── ContractSection.tsx      合約條款展開（Client）
+│   └── SignCard.tsx             線上簽署卡（Client）
 └── lib/
     └── tiers.ts         級距定義與試算邏輯
 ```
@@ -54,12 +55,10 @@ export const TIERS = [
 實收率 `NET_RATE` 目前為 `0.67`（30% 平台手續費 + 5% 台灣營業稅）。
 若平台費率調整為 15%，改成 `0.81`。
 
-## 列印行為
+## 簽署方式
 
-按「列印 / 存成 PDF」時，列印樣式**只輸出合約本體**，行銷內容全部隱藏。
-
-機制：行銷區塊標記 `data-print="hide"`，合約容器標記 `data-print="contract"`，
-分頁避免斷開的區塊標記 `data-print="avoid-break"`（見 `globals.css` 的 `@media print`）。
+在簽署卡填資料、勾選同意、手指簽名後**截圖回傳**，不需列印。
+資料只留在使用者畫面上，不會送出或儲存（重新整理就清空）。
 
 ## 部署
 

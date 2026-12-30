@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
+import { SignCard } from '@/components/SignCard';
 import { TIER_ROWS, formatPercent } from '@/lib/tiers';
 
 /** 合約條文：以陣列描述，避免長段 JSX 難以維護 */
@@ -125,75 +126,44 @@ const CLAUSES: ReadonlyArray<{
   },
 ];
 
-const ACK_ITEMS = [
-  '本人已閱讀並理解全部條款，特別是第五條之平台技術限制。',
-  '本人理解分潤以 Apple App Store 數據計算，Google Play 之購買暫不納入。',
-  '本人理解數據顯示門檻僅影響數據顯示，不影響分潤請求權。',
-  '本人理解 last-touch 歸因之規則，即多次點擊時僅計入最後一次點擊之連結。',
-  '本人同意甲方依第十一條蒐集及使用本人之個人資料。',
-] as const;
-
 export function ContractSection() {
   const [open, setOpen] = useState(false);
-  const contractRef = useRef<HTMLDivElement>(null);
-
-  function handlePrint() {
-    // 列印樣式只輸出合約，故必須先展開，否則列印出空白
-    setOpen(true);
-    // 等 React 完成 DOM 更新後再開列印對話框
-    requestAnimationFrame(() => window.print());
-  }
 
   return (
     <section id="sign" className="border-t border-line py-11">
-      <div data-print="hide">
+      <div>
         <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-balance">合作合約</h2>
         <p className="mb-5 max-w-[46ch] text-ink-2">
           這就是
           <a href="#join" className="font-semibold text-brand underline underline-offset-2">
             加入步驟
           </a>
-          第 1 步要簽的合約。可以先展開看完條款，確認沒問題再列印簽名，簽好後照第 2 步拍照傳給我們就可以了。
+          第 1 步要簽的合約。先展開看完條款，確認沒問題後直接在下面填寫、簽名，截圖傳給我們就可以了。
         </p>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="contract"
-            className="cursor-pointer rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-bg focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand hover:brightness-110"
-          >
-            {open ? '收合合約條款' : '檢視合約條款'}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="cursor-pointer rounded-full border border-line-2 px-6 py-3 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand hover:bg-card"
-          >
-            列印 / 存成 PDF
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="contract"
+          className="w-full cursor-pointer rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-bg focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand hover:brightness-110 sm:w-auto"
+        >
+          {open ? '收合合約條款' : '檢視合約條款'}
+        </button>
 
-        <div className="mt-4 rounded-2xl border border-line bg-card px-5 py-4">
-          <h3 className="mb-1.5 text-base font-semibold">合約要填的欄位</h3>
-          <p className="text-[14.5px] text-ink-2">
-            <strong className="text-ink">合作起始日</strong>
-            是分潤的計算起點 —— 自該日起透過你的連結產生的交易，都會納入分潤。通常填簽署當天或約定的開始日。
-          </p>
-        </div>
+        <p className="mt-4 rounded-2xl border border-line bg-card px-5 py-4 text-[14.5px] text-ink-2">
+          <strong className="text-ink">合作起始日</strong>
+          是分潤的計算起點 —— 自該日起透過你的連結產生的交易，都會納入分潤。通常填簽署當天或約定的開始日。
+        </p>
       </div>
 
       {open && (
         <div
           id="contract"
-          ref={contractRef}
-          data-print="contract"
           className="contract-body mt-5 rounded-2xl border border-line-2 bg-card px-5 py-8 text-sm/[1.75] sm:px-8"
         >
           <header
             className="mb-1.5 border-b-2 border-ink pb-3.5 text-center"
-            data-print="avoid-break"
           >
             <p className="text-[11px] font-bold tracking-[0.2em] text-brand">
               PTALK 合作夥伴計劃
@@ -201,29 +171,6 @@ export function ContractSection() {
             <h3 className="mt-2 mb-1 text-xl font-bold tracking-wide">推廣合作協議書</h3>
             <p className="text-xs text-ink-3">乙方簽署後回傳，甲方建立推廣連結即生效</p>
           </header>
-
-          <div
-            className="my-4 grid grid-cols-1 border border-line-2 sm:grid-cols-2"
-            data-print="avoid-break"
-          >
-            <div className="border-b border-line-2 px-3.5 py-3 sm:border-r sm:border-b-0">
-              <p className="mb-1 text-[10px] font-bold tracking-[0.12em] text-ink-3">
-                甲方（委託方）
-              </p>
-              <p className="text-[15px] font-bold">PTalk</p>
-            </div>
-            <div className="px-3.5 py-3">
-              <p className="mb-1 text-[10px] font-bold tracking-[0.12em] text-ink-3">
-                乙方（推廣夥伴）
-              </p>
-              <p className="text-[15px] font-bold">
-                <span className="fill-line" />
-              </p>
-              <p className="text-xs text-ink-2">
-                聯絡方式：<span className="fill-line fill-line-sm" />
-              </p>
-            </div>
-          </div>
 
           <p className="mt-3.5 mb-2 text-[13px] text-ink-2">
             甲乙雙方就 App 推廣合作事宜，達成協議如下：
@@ -239,7 +186,6 @@ export function ContractSection() {
               {c.table && (
                 <table
                   className="my-2 w-full border-collapse text-[13px]"
-                  data-print="avoid-break"
                 >
                   <thead>
                     <tr>
@@ -279,7 +225,6 @@ export function ContractSection() {
               {c.note && (
                 <p
                   className="my-2.5 border-l-[3px] border-line-2 bg-sunk px-3.5 py-2.5 text-[12.5px] text-ink-2"
-                  data-print="avoid-break"
                 >
                   {c.note}
                 </p>
@@ -289,63 +234,21 @@ export function ContractSection() {
             </div>
           ))}
 
-          <div
-            className="mt-7 mb-4 border-[1.5px] border-ink px-4 py-4 text-[13px]"
-            data-print="avoid-break"
-          >
-            <p className="mb-2 text-[12.5px] font-bold tracking-wide">
-              乙方確認事項（請逐項確認後簽署）
-            </p>
-            <ul className="list-disc pl-5">
-              {ACK_ITEMS.map((a) => (
-                <li key={a} className="mb-1">
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border border-line-2 px-4 pt-3.5 pb-4" data-print="avoid-break">
-            <p className="mb-3 border-b border-line pb-1.5 text-[10.5px] font-bold tracking-[0.12em] text-ink-3">
-              乙方　推廣夥伴　簽署
-            </p>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <span className="mb-0.5 block text-[11.5px] text-ink-2">簽名（請簽全名）</span>
-                <div className="sign-line sign-line-tall" />
-              </div>
-              <div>
-                <span className="mb-0.5 block text-[11.5px] text-ink-2">簽署日期</span>
-                <div className="sign-line sign-line-tall" />
-                <p className="mt-1 text-[11px] text-ink-3">年 / 月 / 日</p>
-              </div>
-            </div>
-          </div>
-
           <p
             className="mt-3.5 border-l-[3px] border-brand bg-sunk px-3.5 py-2.5 text-[12.5px] text-ink-2"
-            data-print="avoid-break"
           >
             甲方於收到本協議書後，為乙方建立專屬推廣連結，即視為甲方同意本協議條款，
             本協議自乙方所填之合作起始日起生效。
           </p>
 
-          <div className="mt-4 border border-line-2 px-4 pt-3.5 pb-4" data-print="avoid-break">
-            <p className="mb-3 border-b border-line pb-1.5 text-[10.5px] font-bold tracking-[0.12em] text-ink-3">
-              合作起始日（由乙方填寫）
-            </p>
-            <div className="sm:max-w-xs">
-              <div className="sign-line" />
-              <p className="mt-1 text-[11px] text-ink-3">分潤自此日起之交易開始計算</p>
-            </div>
-          </div>
-
           <p className="mt-5 border-t border-line pt-3 text-[11.5px] text-ink-3">
-            回傳方式：請於簽名後拍照或掃描，回傳至甲方指定之聯絡方式。
+            回傳方式：於下方簽署卡填寫並簽名後，截圖回傳至甲方指定之聯絡方式。
             甲方收到後將於 3 個工作日內建立乙方之專屬推廣連結。
           </p>
         </div>
       )}
+
+      <SignCard />
     </section>
   );
 }

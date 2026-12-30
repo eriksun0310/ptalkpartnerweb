@@ -50,27 +50,6 @@ body {
   font-family: "Times New Roman", "Songti TC", "PingFang TC", serif;
 }
 
-/* 手寫填寫用的底線 */
-.fill-line {
-  display: inline-block;
-  border-bottom: 1px solid var(--ink);
-  min-width: 175px;
-  height: 1.35em;
-  vertical-align: baseline;
-}
-.fill-line-sm {
-  min-width: 100px;
-}
-
-/* 簽名欄位的書寫線 */
-.sign-line {
-  border-bottom: 1px solid var(--ink);
-  height: 1.9em;
-}
-.sign-line-tall {
-  height: 3.1em;
-}
-
 /* Q&A 摺疊箭頭 */
 details > summary {
   list-style: none;
@@ -85,34 +64,5 @@ details > summary::-webkit-details-marker {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/*
- * 列印：只輸出合約本體。
- * data-print="hide" 標記所有行銷區塊；合約強制顯示並移除卡片外觀。
- */
-@media print {
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11.5pt;
-  }
-  [data-print="hide"] {
-    display: none !important;
-  }
-  [data-print="contract"] {
-    display: block !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: #fff !important;
-  }
-  [data-print="avoid-break"] {
-    break-inside: avoid;
-  }
-  @page {
-    margin: 18mm 16mm;
   }
 }
